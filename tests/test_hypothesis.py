@@ -4,6 +4,16 @@ import json
 from typing import Any, TypeAlias
 
 import pytest
+from scapy.all import Ether, IP, UDP, Raw
+
+target_ip = "192.168.1.50"   # IP del host destino en la misma LAN
+payload = b'{"node":"yb_emu","x":12.5,"y":-3.2}'
+
+# Envío a nivel IP/UDP (Scapy resuelve la MAC vía ARP automáticamente en la LAN)
+pkt = IP(dst=target_ip) / UDP(sport=50000, dport=50005) / Raw(load=payload)
+send_pkt = pkt
+from scapy.all import send
+send(send_pkt, verbose=False)
 from hypothesis import assume, example, given
 from hypothesis import strategies as st
 
