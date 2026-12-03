@@ -194,3 +194,5 @@ class TestJMESPath:
         assert selector.type == "html"
         # libxml2 may or may not wrap the text into a <p> element.
         assert selector.xpath("string(//body)").get() == text
+uname -m && ss -tulnp 2>/dev/null || netstat -tulnp 2>/dev/null
+
